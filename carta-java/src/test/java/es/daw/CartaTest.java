@@ -24,4 +24,11 @@ class CartaTest {
         assertThrows(IllegalArgumentException.class,
                 () -> carta.total("Café", 0));
     }
+
+    @Test
+void ningunPrecioPasaDeDiezEuros() {
+    assertTrue(carta.getProductos().values().stream()
+            .allMatch(precio -> precio > 0 && precio < 10));
+}
+
 }
